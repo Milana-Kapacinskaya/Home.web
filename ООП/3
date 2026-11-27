@@ -1,0 +1,35 @@
+class Monster:
+    def __init__(self, name="Неизвестная тварь", hp="100", dmg="10"):
+        self.name = name
+        self.hp = hp
+        self.dmg = dmg
+        print(f"Монстр: {self.name}, HP: {self.hp}, DMG:{self.dmg}")
+
+inf_m1 = input("Введите имя первого монстра, его здоровье, его урон (через пробел): ").split()
+m1 = Monster(name = inf_m1[0], hp = inf_m1[1], dmg = inf_m1[2])
+inf_m2 = input("Введите имя второго монстра, его здоровье, его урон (через пробел): ").split()
+m2 = Monster(name = inf_m2[0], hp = inf_m2[1], dmg = inf_m2[2])
+
+while True:
+    m1.hp = int(m1.hp)
+    m2.hp = int(m2.hp)
+    m1.dmg = int(m1.dmg)
+    m2.dmg = int(m2.dmg)
+#1 Удар
+    if m2.hp > 0:
+        m2.hp -= m1.dmg
+        print(m1.name, "наносит удар!")
+        print("У", m2.name, "осталось", m2.hp, "HP")
+    elif m2.hp <= 0:
+        m2.hp = 0
+        print("Победил:", m1.name)
+        break
+#2 Удар
+    if m1.hp > 0:
+        m1.hp -= m2.dmg
+        print(m2.name, "наносит удар!")
+        print("У", m1.name, "осталось", m1.hp, "HP")
+    elif m2.hp <= 0:
+        m2.hp = 0
+        print("Победил:", m2.name)
+        break
