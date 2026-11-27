@@ -1,0 +1,11 @@
+class Monster:
+    def __init__(self, name="Неизвестная тварь", hp="100", dmg="10"):
+        self.name = name
+        self.hp = hp
+        self.dmg = dmg
+        print(f"Монстр: {self.name}, HP: {self.hp}, DMG:{self.dmg}")
+
+inf_m1 = input("Введите имя первого монстра, его здоровье, его урон (через пробел): ").split()
+m1 = Monster(name = inf_m1[0], hp = inf_m1[1], dmg = inf_m1[2])
+inf_m2 = input("Введите имя второго монстра, его здоровье, его урон (через пробел): ").split()
+m2 = Monster(name = inf_m2[0], hp = inf_m2[1], dmg = inf_m2[2])
