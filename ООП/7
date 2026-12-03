@@ -1,0 +1,13 @@
+class Zombie:
+    def __init__(self, name, hp):
+        self.name = name
+        self.hp = hp
+
+    def bite(self, damage):
+        self.hp -= damage
+        return print(f"Остаток здоровья: {self.hp}")
+
+
+z = Zombie(name = "Мясник", hp = 100)
+inf_demage = int(input("Введите силу укуса: "))
+z.bite(damage = inf_demage )
